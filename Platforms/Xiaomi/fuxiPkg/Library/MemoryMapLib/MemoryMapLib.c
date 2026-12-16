@@ -55,11 +55,12 @@ STATIC EFI_MEMORY_REGION_DESCRIPTOR mFuxiRegions[] = {
   {"Kernel",                          0xA8301000, 0x0FCFF000, AddMem, SYS_MEM, SYS_MEM_CAP, Reserv, WRITE_BACK_XN},
   {"Display Reserved",                0xB8000000, 0x02B00000, AddMem, MEM_RES, SYS_MEM_CAP, Reserv, WRITE_THROUGH_XN},
   {"DXE Heap",                        0xBAB00000, 0x0D1C0000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
-  // High DRAM window verified on Xiaomi 13 (fuxi) 12 GB (OS3.0.310.0.WMCCNXM,
-  // contiguous banks 0x8c0000000..0xb00000000; first high dynamic reservation
-  // mem_dump_region starts at 0xafa000000). Supplies a 2 MiB-aligned contiguous
-  // 8 GiB window (0x8c0000000..0xac0200000, 926 MiB margin below 0xafa000000) for DarwinBoot/XNU.
-  {"DRAM bank 1",                     0x8C0000000, 0x200200000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+  // High DRAM window adapted for Xiaomi 13 (fuxi) 8 GB (/proc/iomem verified:
+  // 0x880000000..0x8bb2fffff and contiguous 0x8c0000000..0x9fa3fefff, RAM ends at 0xA00000000).
+  // Supplies a 2 MiB-aligned contiguous 4.75 GiB window (0x8C0000000..0x9F0000000,
+  // 164 MiB safety margin below 0x9FA3F000) for DarwinBoot/XNU.
+  {"DRAM bank 0",                     0x880000000, 0x039D00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+  {"DRAM bank 1",                     0x8C0000000, 0x130000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
   {"mpss_dsm_region",                 0xD4D00000, 0x03300000, HobOnlyNoCacheSetting, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
   {"xbl_sc_region",                   0xD8100000, 0x00040000, HobOnlyNoCacheSetting, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
   {"cpucp_fw_region",                 0xD8140000, 0x001C0000, HobOnlyNoCacheSetting, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
