@@ -60,7 +60,7 @@ STATIC EFI_MEMORY_REGION_DESCRIPTOR mFuxiRegions[] = {
   // Supplies a 2 MiB-aligned contiguous 4.75 GiB window (0x8C0000000..0x9F0000000,
   // 164 MiB safety margin below 0x9FA3F000) for DarwinBoot/XNU.
   {"DRAM bank 0",                     0x880000000, 0x039D00000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
-  {"DRAM bank 1",                     0x8C0000000, 0x130000000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
+  {"DRAM bank 1",                     0x8C0000000, 0x130200000, AddMem, SYS_MEM, SYS_MEM_CAP, Conv, WRITE_BACK_XN},
   {"mpss_dsm_region",                 0xD4D00000, 0x03300000, HobOnlyNoCacheSetting, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
   {"xbl_sc_region",                   0xD8100000, 0x00040000, HobOnlyNoCacheSetting, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
   {"cpucp_fw_region",                 0xD8140000, 0x001C0000, HobOnlyNoCacheSetting, MEM_RES, UNCACHEABLE, Reserv, UNCACHED_UNBUFFERED_XN},
